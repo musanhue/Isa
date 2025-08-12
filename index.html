@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Súper Poderes de la Albahaca - Infografía</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F0FDF4;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="text-[#073B4C]">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#118AB2] text-shadow mb-2">Los Súper Poderes de la</h1>
+            <h2 class="text-5xl md:text-7xl font-bold text-[#06D6A0] text-shadow">🌿 Albahaca 🌿</h2>
+            <p class="mt-4 text-lg md:text-xl text-gray-600">¡Una guía para exploradores como Isabella!</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="md:col-span-1 lg:col-span-1 card">
+                <h3 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">👑 Su Carnet de Identidad</h3>
+                <div class="space-y-3 text-lg">
+                    <p><strong class="text-[#06D6A0]">Nombre:</strong> Albahaca</p>
+                    <p><strong class="text-[#06D6A0]">Apodo Secreto:</strong> Hierba Real</p>
+                    <p><strong class="text-[#06D6A0]">Hojas:</strong> Verdes, ovaladas y ¡muy suaves!</p>
+                    <p><strong class="text-[#06D6A0]">Flores:</strong> Pequeñas, de color blanco o rosado.</p>
+                    <p><strong class="text-[#06D6A0]">Altura:</strong> Crece hasta tus rodillas.</p>
+                </div>
+            </div>
+            
+            <div class="md:col-span-1 lg:col-span-1 card">
+                <h3 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">☀️ ¿Dónde le Gusta Vivir?</h3>
+                <div class="space-y-4 text-center">
+                    <div class="text-6xl">☀️</div>
+                    <p class="text-lg font-semibold">¡Le encanta el sol!</p>
+                    <p class="text-gray-600">Vive feliz en jardines, huertos y en macetas dentro de casa.</p>
+                    <div class="text-6xl">🪴</div>
+                    <p class="text-lg font-semibold">¡No le gusta el frío!</p>
+                    <p class="text-gray-600">Hay que protegerla en invierno.</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-1 card flex flex-col justify-center items-center">
+                <h3 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">💥 Sus Dos Grandes Poderes</h3>
+                <p class="text-center text-gray-600 mb-4">La albahaca usa sus poderes para dos cosas muy importantes.</p>
+                <div class="chart-container">
+                    <canvas id="powersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 card">
+                <h3 class="text-3xl font-bold text-[#118AB2] mb-6 text-center">✨ ¡Los Súper Poderes en Acción! ✨</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="text-center p-4 bg-yellow-50 rounded-2xl">
+                        <h4 class="text-2xl font-bold text-[#FFD166] mb-3">😋 Para Comida Rica</h4>
+                        <div class="flex justify-center items-center space-x-8 text-5xl md:text-6xl">
+                            <div class="flex flex-col items-center">
+                                <span>🍕</span>
+                                <span class="text-sm mt-2 font-semibold">Pizza</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span>🍝</span>
+                                <span class="text-sm mt-2 font-semibold">Pasta</span>
+                            </div>
+                             <div class="flex flex-col items-center">
+                                <span>🥗</span>
+                                <span class="text-sm mt-2 font-semibold">Ensalada</span>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600">¡Es la estrella de la salsa pesto y hace que todo sepa delicioso!</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-2xl">
+                        <h4 class="text-2xl font-bold text-[#06D6A0] mb-3">❤️ Para Cuidarnos</h4>
+                         <div class="flex justify-center items-center space-x-8 text-5xl md:text-6xl">
+                            <div class="flex flex-col items-center">
+                                <span title="Calma el dolor de guatita">😊</span>
+                                <span class="text-sm mt-2 font-semibold">Guatita</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span title="Ayuda con el resfriado">🌬️</span>
+                                <span class="text-sm mt-2 font-semibold">Resfriado</span>
+                            </div>
+                             <div class="flex flex-col items-center">
+                                <span title="Ayuda a relajarse">😴</span>
+                                <span class="text-sm mt-2 font-semibold">Relajarse</span>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600">Una agüita de albahaca ayuda a calmar el dolor de estómago y la tos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 card">
+                <h3 class="text-3xl font-bold text-[#118AB2] mb-6 text-center">😮 ¡Datos Curiosos y Asombrosos!</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 bg-red-50 rounded-2xl">
+                        <div class="text-5xl mb-2">🦟</div>
+                        <h4 class="text-lg font-bold text-[#FF6B6B]">¡Guardaespaldas!</h4>
+                        <p class="text-sm text-gray-600">Su olor espanta a los mosquitos. ¡Adiós, bichos!</p>
+                    </div>
+                    <div class="p-4 bg-yellow-50 rounded-2xl">
+                        <div class="text-5xl mb-2">❤️</div>
+                        <h4 class="text-lg font-bold text-[#FFD166]">¡Símbolo de Amor!</h4>
+                        <p class="text-sm text-gray-600">En Italia, regalar albahaca era una señal de amor.</p>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded-2xl">
+                        <div class="text-5xl mb-2 font-bold text-[#06D6A0]">150+</div>
+                        <h4 class="text-lg font-bold text-[#06D6A0]">¡Gran Familia!</h4>
+                        <p class="text-sm text-gray-600">Hay más de 150 tipos. ¡Algunas son moradas o huelen a limón!</p>
+                    </div>
+                    <div class="p-4 bg-blue-50 rounded-2xl">
+                        <div class="text-5xl mb-2">🙏</div>
+                        <h4 class="text-lg font-bold text-[#118AB2]">¡Es Sagrada!</h4>
+                        <p class="text-sm text-gray-600">En India, es una planta muy respetada que protege los hogares.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2 lg:col-span-3 card">
+                <h3 class="text-3xl font-bold text-[#118AB2] mb-6 text-center">🔄 El Ciclo de la Vida</h3>
+                <p class="text-center text-gray-600 mb-8">La albahaca crece, florece y nos da semillas para el próximo año.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center text-4xl shadow-md">🌱</div>
+                        <p class="mt-2 font-semibold">1. Semilla</p>
+                    </div>
+                    <div class="text-2xl text-[#118AB2] font-bold transform md:rotate-0 rotate-90">➡️</div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center text-4xl shadow-md">🌿</div>
+                        <p class="mt-2 font-semibold">2. Crece la Planta</p>
+                    </div>
+                     <div class="text-2xl text-[#118AB2] font-bold transform md:rotate-0 rotate-90">➡️</div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-24 h-24 bg-pink-100 rounded-full flex items-center justify-center text-4xl shadow-md">🌸</div>
+                        <p class="mt-2 font-semibold">3. Salen las Flores</p>
+                    </div>
+                     <div class="text-2xl text-[#118AB2] font-bold transform md:rotate-0 rotate-90">➡️</div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center text-4xl shadow-md">🌰</div>
+                        <p class="mt-2 font-semibold">4. ¡Nuevas Semillas!</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-gray-500">¡Ahora estás lista para ser una experta en Albahaca!</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const ctx = document.getElementById('powersChart').getContext('2d');
+        const powersChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Para Comida Rica', 'Para Cuidarnos'],
+                datasets: [{
+                    label: 'Súper Poderes',
+                    data: [65, 35],
+                    backgroundColor: [
+                        '#FFD166',
+                        '#06D6A0'
+                    ],
+                    borderColor: [
+                        '#FFFFFF'
+                    ],
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: 'Poppins'
+                            },
+                            color: '#073B4C',
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
